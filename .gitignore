@@ -8,3 +8,4 @@ vnode_seq.json
 ingestor_state.json
 *.tmp
 replay_state.json
+!.env.example

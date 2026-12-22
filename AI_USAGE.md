@@ -1,0 +1,18 @@
+# Pengungkapan Penggunaan AI Generatif (AI_USAGE.md)
+
+Dokumen ini mencatat penggunaan alat AI generatif selama pengembangan, pengujian, dan dokumentasi repositori `iaq-backend` untuk proyek akhir IoT Topik 3.
+
+## Log Penggunaan
+
+| Tanggal | Alat / Model | Tujuan Penggunaan | File / Artefak Terdampak |
+| :--- | :--- | :--- | :--- |
+| 2026-12-23 | Gemini | Audit keamanan repositori Git (`.gitignore`, blokir `replay_state.json`, pengecekan kredensial *hardcode*) dan panduan alur `git init`/`commit`/`push`. | `.gitignore`, konfigurasi repo Git |
+| 2026-12-23 | Gemini | Analisis sebaran data dari CSV hasil eksperimen E1–E3, pembuatan grafik 300 DPI, dan penyusunan dokumen ringkasan E1–E3. | Grafik `fig_e1`–`fig_e3`, laporan E1–E3 |
+| 2026-12-23 | Gemini | Penyusunan draf templat dokumentasi repositori dan pengecualian `.env.example`. | `README.md`, `.env.example`, `AI_USAGE.md`, `.gitignore` |
+
+## Pernyataan Integritas & Batasan
+
+1. **Tidak ada data eksperimen fiktif:** seluruh ukuran payload UTF-8, kardinalitas InfluxDB, ukuran disk TSM/WAL, waktu tulis, dan latensi query berasal dari eksekusi skrip aktual pada mesin lokal. Nilai sensor pada E1–E3 dibangkitkan secara deterministik (`random.Random(42)`) sebagai beban uji sintetis dan diungkapkan secara eksplisit di dokumentasi maupun laporan.
+2. **Tidak ada referensi fiktif:** seluruh klaim teknis dan rujukan pustaka pada laporan akhir diverifikasi secara manual dari sumber asli.
+3. **Verifikasi & pemahaman penuh:** setiap kode, konfigurasi, dan teks berbantuan AI telah diperiksa, dijalankan ulang, dan dipahami oleh pemilik proyek sebelum diunggah ke repositori.
+4. **Pengungkapan pada Paper IEEE:** ringkasan penggunaan AI (nama alat/versi, bagian yang dibantu, dan cara penggunaannya) juga dicantumkan pada bagian *Acknowledgments* paper akhir.
