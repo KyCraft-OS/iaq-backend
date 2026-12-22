@@ -1,0 +1,5 @@
+bucket,points_written,data_kib,wal_kib,total_kib,total_mb,query_7d_median_ms,query_7d_p95_ms,query_7d_min_ms,query_7d_max_ms,rows_returned
+exp_e3_no_ds,525600,24968,220,25188,24.5977,16.846,28.711,14.539,35.447,1009
+exp_e3_ds_1m,10070,1136,40,1176,1.1484,15.413,21.082,14.492,23.448,1008
+exp_e3_ds_1h,8760,4736,220,4956,4.8398,10.275,19.347,7.574,19.354,168
+ds_combined_1m7d_plus_1h1y,18830,5872,260,6132,5.9883,,,,,

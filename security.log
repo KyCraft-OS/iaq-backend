@@ -1,0 +1,65 @@
+2026-12-19 15:54:06,752 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:06,757 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:54:07,884 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:07,887 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:54:10,012 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:10,016 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:54:14,163 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:14,165 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:54:22,361 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:22,374 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:54:38,519 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:54:38,521 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:55:10,810 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:55:10,811 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:56:14,958 [ERROR] Gagal konek ke broker EMQX: Bad user name or password
+2026-12-19 15:56:14,959 [WARNING] Terputus dari broker: Unspecified error
+2026-12-19 15:57:13,420 [INFO] Ingestor dihentikan.
+2026-12-19 15:59:27,110 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-19 16:01:32,076 [INFO] Ingestor dihentikan.
+2026-12-19 16:01:32,078 [WARNING] Terputus dari broker: Normal disconnection
+2026-12-20 15:56:03,962 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-20 16:19:26,092 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 16:19:26,147 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=1 co2_avg=667.5
+2026-12-20 16:19:31,235 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=2 co2_avg=657.4
+2026-12-20 16:19:36,288 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=3 co2_avg=664.0
+2026-12-20 16:49:14,329 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 16:49:14,384 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=4 co2_avg=661.3
+2026-12-20 16:49:19,467 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=5 co2_avg=675.1
+2026-12-20 16:49:24,514 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=6 co2_avg=659.7
+2026-12-20 16:57:41,205 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 16:57:41,323 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=7 co2_avg=670.5
+2026-12-20 16:57:46,405 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=8 co2_avg=672.4
+2026-12-20 16:57:51,480 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=9 co2_avg=654.0
+2026-12-20 20:20:31,765 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=10 co2_avg=650.0
+2026-12-20 20:20:33,788 [WARNING] [SECURITY][REPLAY_DROPPED] node=node2-rkoleksi seq=10 last_seq=10 topik=perpus/lt2/rkoleksi
+2026-12-20 20:20:34,839 [WARNING] [SECURITY][REPLAY_DROPPED] node=node2-rkoleksi seq=9 last_seq=10 topik=perpus/lt2/rkoleksi
+2026-12-20 20:54:29,042 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=11 co2_avg=650.0
+2026-12-20 20:54:31,064 [WARNING] [SECURITY][REPLAY_DROPPED] node=node2-rkoleksi seq=11 last_seq=11 topik=perpus/lt2/rkoleksi
+2026-12-20 20:54:32,104 [WARNING] [SECURITY][REPLAY_DROPPED] node=node2-rkoleksi seq=10 last_seq=11 topik=perpus/lt2/rkoleksi
+2026-12-20 21:14:49,215 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-20 21:14:49,315 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:15:21,112 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:15:21,169 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=14 co2_avg=660.0
+2026-12-20 21:15:26,239 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=15 co2_avg=659.7
+2026-12-20 21:21:50,718 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:21:50,787 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=16 co2_avg=669.5
+2026-12-20 21:21:55,841 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=17 co2_avg=660.8
+2026-12-20 21:23:03,024 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:23:03,193 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=18 co2_avg=656.4
+2026-12-20 21:23:08,247 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=19 co2_avg=658.4
+2026-12-20 21:26:01,370 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:26:01,426 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=20 co2_avg=659.0
+2026-12-20 21:26:06,494 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=21 co2_avg=659.6
+2026-12-20 21:26:29,295 [WARNING] Terputus dari broker: Unspecified error
+2026-12-20 21:26:30,589 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-20 21:26:30,641 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:27:27,324 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-20 21:27:27,463 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=22 co2_avg=653.1
+2026-12-20 21:27:32,520 [INFO] [OK] node=node2-rkoleksi ruang=rkoleksi seq=23 co2_avg=651.1
+2026-12-21 02:44:18,287 [WARNING] Terputus dari broker: Unspecified error
+2026-12-21 02:45:21,812 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-21 02:45:21,882 [INFO] [STATUS] perpus/lt2/rkoleksi -> online
+2026-12-21 02:47:37,575 [WARNING] Terputus dari broker: Unspecified error
+2026-12-21 02:47:38,799 [INFO] Terhubung ke nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS). Subscribe kampus/perpus/#
+2026-12-21 02:47:38,848 [INFO] [STATUS] perpus/lt2/rkoleksi -> online

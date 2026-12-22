@@ -1,0 +1,10 @@
+﻿.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+venv/
+vnode_seq.json
+ingestor_state.json
+*.tmp
+replay_state.json

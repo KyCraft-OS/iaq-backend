@@ -1,0 +1,4 @@
+schema,bucket_name,bucket_id,nodes,points_per_node,points_written,series_cardinality,write_time_s,data_kib,wal_kib,total_kib,total_mb
+good_location_tags,exp_e2_good,b9f25b3ba30b6f5b,1000,10,10000,1000,0.170,1516,12,1528,1.4922
+bad_msgid_tag,exp_e2_bad_msgid,3d6c21ae8a06f59a,1000,10,10000,10000,0.328,11560,12,11572,11.3008
+bad_ts_tag,exp_e2_bad_ts,f75137dab870b3ae,1000,10,10000,10000,0.303,10980,12,10992,10.7344

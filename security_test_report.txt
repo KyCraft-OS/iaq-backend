@@ -1,0 +1,11 @@
+[2026-12-20 20:54:15] === UJI KEAMANAN TABEL 1 | Broker: nc2131c1.ala.asia-southeast1.emqxsl.com:8883 (TLS) ===
+[2026-12-20 20:54:15] [PASS] Uji 1a (Anonim tanpa kredensial): DITOLAK broker (Bad user name or password, code=134)
+[2026-12-20 20:54:16] [PASS] Uji 1b (Password salah): DITOLAK broker (Bad user name or password, code=134)
+[2026-12-20 20:54:27] [PASS] Uji 1c (Port 1883 plaintext): DITOLAK/TERTUTUP (TimeoutError)
+[2026-12-20 20:54:28] [PASS] Uji 2a (node2 publish ke topik node1): PUBACK DITOLAK broker (Not authorized, code=135) pada kampus/perpus/lt1/rbaca/udara
+[2026-12-20 20:54:28] [PASS] Uji 2b (node1 publish ke topik node2): PUBACK DITOLAK broker (Not authorized, code=135) pada kampus/perpus/lt2/rkoleksi/udara
+[2026-12-20 20:54:28] [PASS] Uji 2c (node2 subscribe wildcard): SUBACK DITOLAK broker (Not authorized (code=135)) pada kampus/perpus/#
+[2026-12-20 20:54:29] [INFO] Uji 3a (Baseline valid terkirim): seq=11 ts=1797774868
+[2026-12-20 20:54:31] [SENT] Uji 3b (Replay duplikat): seq=11 ts=1797774868 -> cek penolakan di ingestor.py / security.log
+[2026-12-20 20:54:32] [SENT] Uji 3c (Replay seq lama): seq=10 ts=1797774748 -> cek penolakan di ingestor.py / security.log
+[2026-12-20 20:54:32] === SELESAI ===
