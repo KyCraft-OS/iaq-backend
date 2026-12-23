@@ -86,7 +86,7 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 | `agg_1m_json` | 1440000 | 128.23 | 176.0988 | 220.0441 | 5.1591 | 76.98% |
 | `agg_1m_compact` | 1440000 | 62.23 | 85.4616 | 129.4069 | 2.5038 | 88.83% |
 
-### E2 – Kardinalitas Series InfluxDB (1000 Node x 10 Titik = 10000 Titik, Pasca-Flush)
+### E2 – Kardinalitas Series InfluxDB (1000 Node x 10 Titik = 10000 Titik, 2 Detik Pasca-Tulis)
 
 | Skema Tag | Series | Waktu Tulis (s) | Data TSM (KiB) | WAL (KiB) | Total (MB) | Rasio vs Good |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -94,7 +94,7 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 | `bad_msgid_tag` | 10000 | 0.328 | 11560 | 12 | 11.3008 | 7.57x |
 | `bad_ts_tag` | 10000 | 0.303 | 10980 | 12 | 10.7344 | 7.19x |
 
-### E3 – Retensi, Downsampling, & Latensi Query 7 Hari Aligned (365 Hari, 1 Node, n=20)
+### E3 – Retensi, Downsampling, & Latensi Query 7 Hari (365 Hari, 1 Node, n=20)
 
 | Bucket | Titik | Data TSM (KiB) | WAL (KiB) | Total (MB) | Median (ms) | P95 (ms) | Baris |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -104,6 +104,15 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 | `ds_combined_1m7d_plus_1h1y` | 18830 | 5872 | 260 | 5.9883 | - | - | - |
 
 Gabungan `1m (7 hari) + 1h (1 tahun)` menghemat **75.66%** ruang penyimpanan (4.11x lebih kecil) dan menurunkan jumlah titik sebesar **96.42%** (525600 menjadi 18830 titik).
+
+### Catatan Metodologi & Limitasi (E1–E3)
+
+- **Satuan biner vs desimal:** seluruh kolom `KB`/`MB`/`GB` pada tabel E1–E3 dihitung dengan pembagi berbasis `1024` (sebenarnya **KiB/MiB/GiB**). Contoh untuk 1000 node `raw_10s_json`: `764.8859 MiB` setara `802.04 MB` desimal.
+- **Cakupan E1 & format `compact`:** `Topik+Payload` hanya menghitung UTF-8 topik (`32` B) dan *payload*, belum termasuk header protokol MQTT, `PUBACK`, TCP/IP, maupun TLS. Format `compact` CSV hanya dipakai sebagai beban uji simulasi dan belum diproses oleh `ingestor.py` yang menerima JSON.
+- **Waktu tulis & *flush* E2:** pengukuran ukuran disk diambil setelah `time.sleep(2)` tanpa pemanggilan *compaction*/*flush* eksplisit, dan `write_time_s` dicatat dari satu kali eksekusi per skema tanpa *warm-up*.
+- **Ukuran disk `exp_e3_ds_1h` lebih besar dari `exp_e3_ds_1m`:** meskipun titik `exp_e3_ds_1h` lebih sedikit (`8760` vs `10070`), total disk-nya `4.21x` lebih besar (`4.8398 MiB` vs `1.1484 MiB`). Pada konfigurasi bawaan InfluxDB OSS v2, bucket retensi `7d` (rentang `2` hari–`6` bulan) memakai *shard group duration* `1d`, sedangkan retensi `366d` (di atas `6` bulan) memakai `7d`, sehingga data *sparse* 1 tahun tersebar ke lebih banyak *shard* beserta overhead TSM/WAL-nya.
+- **Jendela & *overlap* E3:** `exp_e3_ds_1m` mencakup `6.9931` hari (`10070` titik) karena margin `10` menit untuk mencegah error HTTP 422 pada batas retensi `7d`. Total gabungan `ds_combined_1m7d_plus_1h1y` (`18830` titik) masih memuat tumpang tindih `168` titik per jam selama 7 hari terakhir yang terdapat di kedua bucket.
+- **Reproduksibilitas & skema:** skrip E1–E3 dijalankan pada Python `3.14.7` (hasil `sum()` pada Python `< 3.12` dapat selisih `0.1` pada nilai batas pembulatan `.x5` di `e1_agg_1m.csv`). Skrip E2–E3 memakai nama field `pm25` tanpa `seq`, sedangkan `ingestor.py` menulis `pm25_ugm3` dan `seq`.
 
 ### Keamanan (Ringkasan Bukti)
 
