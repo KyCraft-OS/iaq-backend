@@ -1,4 +1,5 @@
 import json
+import math
 import logging
 import os
 import time
@@ -88,11 +89,44 @@ def on_disconnect(client, userdata, disconnect_flags, reason_code, properties):
 def handle_udara(gedung: str, lantai: str, ruang: str, payload_str: str) -> None:
     try:
         data = json.loads(payload_str)
-        node_id = str(data["id"])
-        seq = int(data["seq"])
-        ts_raw = int(data.get("ts", 0))
+        if not isinstance(data, dict):
+            raise ValueError("payload JSON harus berupa object")
+
+        raw_id = data["id"]
+        if not isinstance(raw_id, str) or not raw_id.strip():
+            raise ValueError("field 'id' harus berupa string non-kosong")
+        node_id = raw_id.strip()
+
+        raw_seq = data["seq"]
+        if isinstance(raw_seq, bool):
+            raise ValueError("field 'seq' tidak boleh boolean")
+        seq = int(raw_seq)
+
+        raw_ts = data.get("ts", 0)
+        if isinstance(raw_ts, bool):
+            raise ValueError("field 'ts' tidak boleh boolean")
+        ts_raw = int(raw_ts)
+
+        def parse_num(key: str) -> float:
+            val = data[key]
+            if isinstance(val, bool):
+                raise ValueError(f"field '{key}' tidak boleh boolean")
+            num = float(val)
+            if not math.isfinite(num):
+                raise ValueError(f"field '{key}' bukan angka finite")
+            return num
+
+        co2_avg = parse_num("co2_avg")
+        co2_min = parse_num("co2_min")
+        co2_max = parse_num("co2_max")
+        temp_c = parse_num("t")
+        rh_pct = parse_num("rh")
+        pm25 = parse_num("pm25") if data.get("pm25") is not None else None
     except Exception as exc:
-        log.warning("[SECURITY][MALFORMED] topik=%s/%s/%s err=%s payload=%s", gedung, lantai, ruang, exc, payload_str)
+        log.warning(
+            "[SECURITY][MALFORMED] topik=%s/%s/%s err=%s payload=%s",
+            gedung, lantai, ruang, exc, payload_str,
+        )
         return
 
     last_seq = seq_state.get(node_id, 0)
@@ -112,22 +146,22 @@ def handle_udara(gedung: str, lantai: str, ruang: str, payload_str: str) -> None
         .tag("lantai", lantai)
         .tag("ruang", ruang)
         .tag("node_id", node_id)
-        .field("co2_avg", float(data["co2_avg"]))
-        .field("co2_min", float(data["co2_min"]))
-        .field("co2_max", float(data["co2_max"]))
-        .field("temp_c", float(data["t"]))
-        .field("rh_pct", float(data["rh"]))
+        .field("co2_avg", co2_avg)
+        .field("co2_min", co2_min)
+        .field("co2_max", co2_max)
+        .field("temp_c", temp_c)
+        .field("rh_pct", rh_pct)
         .field("seq", seq)
         .time(point_time, write_precision=WritePrecision.S)
     )
-    if data.get("pm25") is not None:
-        point = point.field("pm25_ugm3", float(data["pm25"]))
+    if pm25 is not None:
+        point = point.field("pm25_ugm3", pm25)
 
     try:
         write_api.write(bucket=INFLUX_BUCKET, org=INFLUX_ORG, record=point)
         seq_state[node_id] = seq
         save_seq_state(seq_state)
-        log.info("[OK] node=%s ruang=%s seq=%d co2_avg=%.1f", node_id, ruang, seq, float(data["co2_avg"]))
+        log.info("[OK] node=%s ruang=%s seq=%d co2_avg=%.1f", node_id, ruang, seq, co2_avg)
     except Exception as exc:
         log.error("Gagal menulis ke InfluxDB (seq %d tidak dicatat): %s", seq, exc)
 

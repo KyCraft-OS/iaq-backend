@@ -1,6 +1,6 @@
-# IAQ Backend ? Pemantauan Kualitas Udara Multi-Ruang Perpustakaan Kampus
+# IAQ Backend – Pemantauan Kualitas Udara Multi-Ruang Perpustakaan Kampus
 
-Repositori backend, pengujian keamanan, serta skrip dan data mentah eksperimen (E1?E3) untuk proyek akhir IoT **Topik 3: Implementasi Sistem Pemantauan Kualitas Udara Multi-Ruang pada Area Perpustakaan Kampus** (Universitas Andalas).
+Repositori backend, pengujian keamanan, ekspor Grafana, serta skrip dan data mentah eksperimen (E1–E3) untuk proyek akhir IoT **Topik 3: Implementasi Sistem Pemantauan Kualitas Udara Multi-Ruang pada Area Perpustakaan Kampus** (Universitas Andalas).
 
 Arsitektur backend menggunakan **EMQX Cloud (MQTT over TLS port 8883)**, **Python Ingestor** (validasi, *replay protection*, dan penulisan ke database), **InfluxDB v2**, serta **Grafana** yang dijalankan via Docker Compose.
 
@@ -8,34 +8,38 @@ Arsitektur backend menggunakan **EMQX Cloud (MQTT over TLS port 8883)**, **Pytho
 
 ```text
 iaq-backend/
-??? docker-compose.yml               # Layanan InfluxDB v2 & Grafana
-??? ingestor.py                      # Subscriber MQTT TLS, filter replay, & writer InfluxDB
-??? virtual_node.py                  # Simulator node virtual (node2-rkoleksi)
-??? test_security.py                 # Skrip uji keamanan (autentikasi, TLS, ACL)
-??? ca.crt                           # Sertifikat publik Root CA EMQX Cloud (bukan private key)
-??? security_test_report.txt         # Hasil pengujian keamanan (Uji 1?3)
-??? security.log                     # Log ingestor termasuk bukti [REPLAY_DROPPED]
-??? .env.example                     # Templat variabel environment tanpa kredensial asli
-??? .gitignore                       # Blokir .env, file state lokal, dan cache Python
-??? AI_USAGE.md                      # Pengungkapan penggunaan AI generatif
-??? experiments/
-    ??? e1_network_load.py           # Simulasi beban jaringan MQTT
-    ??? e1_raw_10s.csv               # Data sintetis interval 10 detik (8640 baris)
-    ??? e1_agg_1m.csv                # Data sintetis agregasi 1 menit (1440 baris)
-    ??? e1_summary.csv               # Ringkasan beban jaringan (1, 100, 1000 node)
-    ??? e2_cardinality.py            # Benchmark kardinalitas series InfluxDB
-    ??? e2_summary.csv               # Ringkasan kardinalitas, waktu tulis, & ukuran disk
-    ??? e3_retention_query.py        # Benchmark retensi & downsampling InfluxDB
-    ??? e3_summary.csv               # Ringkasan penyimpanan & latensi query 7 hari aligned
-    ??? e3_query_timings.csv         # Data mentah 20 iterasi latensi query per bucket
+├── docker-compose.yml               # Layanan InfluxDB v2 & Grafana
+├── ingestor.py                      # Subscriber MQTT TLS, validasi payload, filter replay, & writer InfluxDB
+├── virtual_node.py                  # Simulator node virtual (node2-rkoleksi)
+├── test_security.py                 # Skrip uji keamanan (autentikasi, TLS, ACL)
+├── ca.crt                           # Sertifikat publik Root CA EMQX Cloud (bukan private key)
+├── mqtt_tls_8883.pcapng             # Bukti tangkapan trafik terenkripsi TLS port 8883
+├── security_test_report.txt         # Hasil pengujian keamanan (Uji 1–3)
+├── security.log                     # Log ingestor termasuk bukti [REPLAY_DROPPED]
+├── .env.example                     # Templat variabel environment tanpa kredensial asli
+├── .gitignore                       # Blokir .env, file state lokal, dan cache Python
+├── AI_USAGE.md                      # Pengungkapan penggunaan AI generatif
+├── grafana/
+│   ├── iaq_dashboard.json           # Ekspor dashboard Grafana "IAQ Perpustakaan Kampus"
+│   └── iaq_co2_alert_rule.json      # Ekspor alert rule CO2 (>1000 ppm, recovery 850 ppm)
+└── experiments/
+    ├── e1_network_load.py           # Simulasi beban jaringan MQTT
+    ├── e1_raw_10s.csv               # Data sintetis interval 10 detik (8640 baris)
+    ├── e1_agg_1m.csv                # Data sintetis agregasi 1 menit (1440 baris)
+    ├── e1_summary.csv               # Ringkasan beban jaringan (1, 100, 1000 node)
+    ├── e2_cardinality.py            # Benchmark kardinalitas series InfluxDB
+    ├── e2_summary.csv               # Ringkasan kardinalitas, waktu tulis, & ukuran disk
+    ├── e3_retention_query.py        # Benchmark retensi & downsampling InfluxDB
+    ├── e3_summary.csv               # Ringkasan penyimpanan & latensi query 7 hari aligned
+    └── e3_query_timings.csv         # Data mentah 20 iterasi latensi query per bucket
 ```
 
-*Komponen dalam tahap integrasi lanjutan:* folder `/firmware` (node fisik ESP32 + MQ-135 + DHT22 & simulasi Wokwi), ekspor JSON dashboard & alert `/grafana`, dokumentasi konfigurasi downsampling `/influxdb`, serta bukti tangkapan trafik `mqtt_tls_8883.pcapng`.
+*Komponen dalam tahap integrasi lanjutan:* folder `/firmware` (node fisik ESP32 + MQ-135 + DHT22 & simulasi Wokwi) serta dokumentasi konfigurasi downsampling `/influxdb`.
 
 ## Prasyarat & Instalasi
 
 1. Docker & Docker Compose terpasang.
-2. Python 3.10+ beserta dependensi (`paho-mqtt`, `influxdb-client`).
+2. Python 3.10+ beserta dependensi (`paho-mqtt>=2.0`, `influxdb-client`).
 3. Akun/cluster EMQX Cloud Serverless dengan autentikasi per perangkat dan aturan ACL terpisah.
 
 Salin templat environment dan lengkapi kredensial lokal:
@@ -56,7 +60,7 @@ python virtual_node.py
 # 2. Jalankan pengujian keamanan (Tabel 1: autentikasi, plaintext 1883, ACL)
 python test_security.py
 
-# 3. Jalankan ulang eksperimen E1?E3
+# 3. Jalankan ulang eksperimen E1–E3
 python experiments/e1_network_load.py
 python experiments/e2_cardinality.py --nodes 1000 --points-per-node 10
 python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
@@ -64,11 +68,16 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 
 > Catatan E3: untuk perbandingan latensi query 7 hari yang adil (*apples-to-apples*) lintas waktu penulisan bucket, gunakan rentang waktu 7 hari terakhir yang disejajarkan ke timestamp data terakhir masing-masing bucket (mode *aligned 7d*).
 
+## Visualisasi & Alerting Grafana
+
+- **Dashboard (`grafana/iaq_dashboard.json`):** *IAQ Perpustakaan Kampus* dengan tiga panel (`CO2 Rata-rata(ppm)`, `Suhu`, dan `Kelembapan`) yang membaca bucket `iaq_1m`.
+- **Alert Rule (`grafana/iaq_co2_alert_rule.json`):** `Co2 high > 1000 ppm` pada folder `IAQ Alerts` dan grup evaluasi `iaq-Co2-1m` (interval evaluasi `1m`, *pending period* `10m`, *keep firing for* `0s`, *custom recovery threshold* `850` ppm). *Contact point* saat ini masih `empty` dan belum dihubungkan ke penerima notifikasi eksternal.
+
 ## Ringkasan Hasil Utama
 
-*Catatan metodologi:* nilai pembacaan sensor pada skrip E1?E3 merupakan **beban uji sintetis deterministik** (`random.Random(42)`), bukan rekaman sensor lapangan. Seluruh ukuran payload UTF-8, kardinalitas InfluxDB, penggunaan disk TSM/WAL, waktu tulis, dan latensi query pada file CSV adalah **hasil pengukuran aktual**.
+*Catatan metodologi:* nilai pembacaan sensor pada skrip E1–E3 merupakan **beban uji sintetis deterministik** (`random.Random(42)`), bukan rekaman sensor lapangan. Seluruh ukuran payload UTF-8, kardinalitas InfluxDB, penggunaan disk TSM/WAL, waktu tulis, dan latensi query pada file CSV adalah **hasil pengukuran aktual**.
 
-### E1 ? Beban Jaringan MQTT (Skala 1000 Node, Topik 32 Byte)
+### E1 – Beban Jaringan MQTT (Skala 1000 Node, Topik 32 Byte)
 
 | Skenario | Pesan/Hari | Avg Payload (B) | Payload (MB/hari) | Topik+Payload (MB/hari) | Payload 30 Hari (GB) | Hemat Payload vs Baseline |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -77,7 +86,7 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 | `agg_1m_json` | 1440000 | 128.23 | 176.0988 | 220.0441 | 5.1591 | 76.98% |
 | `agg_1m_compact` | 1440000 | 62.23 | 85.4616 | 129.4069 | 2.5038 | 88.83% |
 
-### E2 ? Kardinalitas Series InfluxDB (1000 Node x 10 Titik = 10000 Titik, Pasca-Flush)
+### E2 – Kardinalitas Series InfluxDB (1000 Node x 10 Titik = 10000 Titik, Pasca-Flush)
 
 | Skema Tag | Series | Waktu Tulis (s) | Data TSM (KiB) | WAL (KiB) | Total (MB) | Rasio vs Good |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -85,7 +94,7 @@ python experiments/e3_retention_query.py --days 365 --nodes 1 --iterations 20
 | `bad_msgid_tag` | 10000 | 0.328 | 11560 | 12 | 11.3008 | 7.57x |
 | `bad_ts_tag` | 10000 | 0.303 | 10980 | 12 | 10.7344 | 7.19x |
 
-### E3 ? Retensi, Downsampling, & Latensi Query 7 Hari Aligned (365 Hari, 1 Node, n=20)
+### E3 – Retensi, Downsampling, & Latensi Query 7 Hari Aligned (365 Hari, 1 Node, n=20)
 
 | Bucket | Titik | Data TSM (KiB) | WAL (KiB) | Total (MB) | Median (ms) | P95 (ms) | Baris |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -99,6 +108,7 @@ Gabungan `1m (7 hari) + 1h (1 tahun)` menghemat **75.66%** ruang penyimpanan (4.
 ### Keamanan (Ringkasan Bukti)
 
 - Kredensial unik per klien dan enkripsi TLS port 8883 (`ca.crt`); koneksi plaintext port 1883 dan password salah ditolak broker (`security_test_report.txt`).
+- Bukti tangkapan trafik TLS port 8883 tersedia pada `mqtt_tls_8883.pcapng`.
 - Pembatasan ACL lintas node dan wildcard subscription ditolak broker (`security_test_report.txt`).
 - Proteksi replay pada sisi `ingestor.py` dibuktikan oleh entri `[REPLAY_DROPPED]` di `security.log`.
 

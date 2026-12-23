@@ -9,6 +9,8 @@ Dokumen ini mencatat penggunaan alat AI generatif selama pengembangan, pengujian
 | 2026-12-23 | Gemini | Audit keamanan repositori Git (`.gitignore`, blokir `replay_state.json`, pengecekan kredensial *hardcode*) dan panduan alur `git init`/`commit`/`push`. | `.gitignore`, konfigurasi repo Git |
 | 2026-12-23 | Gemini | Analisis sebaran data dari CSV hasil eksperimen E1–E3, pembuatan grafik 300 DPI, dan penyusunan dokumen ringkasan E1–E3. | Grafik `fig_e1`–`fig_e3`, laporan E1–E3 |
 | 2026-12-23 | Gemini | Penyusunan draf templat dokumentasi repositori dan pengecualian `.env.example`. | `README.md`, `.env.example`, `AI_USAGE.md`, `.gitignore` |
+| 2026-12-23 | Gemini | Panduan konfigurasi *alert rule* Grafana (`Co2 high > 1000 ppm`, *custom recovery threshold* `850` ppm, grup `iaq-Co2-1m`) dan troubleshooting evaluasi serta penanganan *no data/error*. | Konfigurasi *alert rule* Grafana (`grafana/iaq_co2_alert_rule.json`) |
+| 2026-12-24 | Gemini | Panduan ekspor dashboard/alert Grafana ke `grafana/`, *cross-check* file backend, perbaikan encoding UTF-8 dan dokumentasi, penyelarasan `.env.example`, serta *patch* validasi payload `handle_udara`. | `grafana/iaq_dashboard.json`, `grafana/iaq_co2_alert_rule.json`, `README.md`, `AI_USAGE.md`, `.env.example`, `ingestor.py` |
 
 ## Pernyataan Integritas & Batasan
 
