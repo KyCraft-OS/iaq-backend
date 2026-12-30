@@ -40,6 +40,9 @@ INFLUX_TOKEN = os.environ["INFLUXDB_TOKEN"]
 
 STATE_FILE = Path("replay_state.json")
 SECURITY_LOG_FILE = "security.log"
+# Node virtual (mis. Wokwi) yang jam simulasinya bisa tertinggal dari waktu nyata.
+# Kosongkan menjadi set() saat node2-rdiskusi sudah memakai ESP32 fisik.
+USE_SERVER_TIME_NODES = {"node2-rdiskusi"}
 
 logging.basicConfig(
     level=logging.INFO,
@@ -137,8 +140,15 @@ def handle_udara(gedung: str, lantai: str, ruang: str, payload_str: str) -> None
         )
         return
 
-    ts_epoch = ts_raw if ts_raw >= 1_700_000_000 else int(time.time())
-    point_time = datetime.fromtimestamp(ts_epoch, tz=timezone.utc)
+    if node_id in USE_SERVER_TIME_NODES:
+        point_time = datetime.now(tz=timezone.utc)
+        point_precision = WritePrecision.MS
+        ts_src = "server"
+    else:
+        ts_epoch = ts_raw if ts_raw >= 1_700_000_000 else int(time.time())
+        point_time = datetime.fromtimestamp(ts_epoch, tz=timezone.utc)
+        point_precision = WritePrecision.S
+        ts_src = "device" if ts_raw >= 1_700_000_000 else "server-fallback"
 
     point = (
         Point("air_quality")
@@ -152,7 +162,7 @@ def handle_udara(gedung: str, lantai: str, ruang: str, payload_str: str) -> None
         .field("temp_c", temp_c)
         .field("rh_pct", rh_pct)
         .field("seq", seq)
-        .time(point_time, write_precision=WritePrecision.S)
+        .time(point_time, write_precision=point_precision)
     )
     if pm25 is not None:
         point = point.field("pm25_ugm3", pm25)
@@ -161,7 +171,10 @@ def handle_udara(gedung: str, lantai: str, ruang: str, payload_str: str) -> None
         write_api.write(bucket=INFLUX_BUCKET, org=INFLUX_ORG, record=point)
         seq_state[node_id] = seq
         save_seq_state(seq_state)
-        log.info("[OK] node=%s ruang=%s seq=%d co2_avg=%.1f", node_id, ruang, seq, co2_avg)
+        log.info(
+            "[OK] node=%s ruang=%s seq=%d co2_avg=%.1f ts_src=%s",
+            node_id, ruang, seq, co2_avg, ts_src,
+        )
     except Exception as exc:
         log.error("Gagal menulis ke InfluxDB (seq %d tidak dicatat): %s", seq, exc)
 

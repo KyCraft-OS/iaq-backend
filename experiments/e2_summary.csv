@@ -1,4 +1,4 @@
 schema,bucket_name,bucket_id,nodes,points_per_node,points_written,series_cardinality,write_time_s,data_kib,wal_kib,total_kib,total_mb
-good_location_tags,exp_e2_good,b9f25b3ba30b6f5b,1000,10,10000,1000,0.170,1516,12,1528,1.4922
-bad_msgid_tag,exp_e2_bad_msgid,3d6c21ae8a06f59a,1000,10,10000,10000,0.328,11560,12,11572,11.3008
-bad_ts_tag,exp_e2_bad_ts,f75137dab870b3ae,1000,10,10000,10000,0.303,10980,12,10992,10.7344
+good_location_tags,exp_e2_good,65dd6f76a850f57f,1000,10,10000,1000,0.135,248,428,676,0.6602
+bad_msgid_tag,exp_e2_bad_msgid,da15b0a19a41523c,1000,10,10000,10000,0.202,1284,1680,2964,2.8945
+bad_ts_tag,exp_e2_bad_ts,167ca402acb2e0bb,1000,10,10000,10000,0.196,1264,1492,2756,2.6914
