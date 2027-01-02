@@ -4,6 +4,16 @@ Repositori backend, pengujian keamanan, ekspor Grafana, serta skrip dan data men
 
 Arsitektur backend menggunakan **EMQX Cloud (MQTT over TLS port 8883)**, **Python Ingestor** (validasi, *replay protection*, dan penulisan ke database), **InfluxDB v2**, serta **Grafana** yang dijalankan via Docker Compose.
 
+## Dokumen & Video Demo
+
+| Berkas | Link |
+| :--- | :--- |
+| Laporan PDF | [Lihat Laporan](./docs/Laporan_Akhir_UAS_Sister&IoT_Kelompok_1.pdf) |
+| Slide Presentasi PDF | [Download PDF](./docs/Presentasi_Sister&IoT_Kelompok1_Topik3.pdf) |
+| Video Demo YouTube | [Tonton di YouTube](https://youtu.be/EchJ16DSnuQ) |
+
+[![Tonton Video Demo](https://img.youtube.com/vi/EchJ16DSnuQ/hqdefault.jpg)](https://youtu.be/EchJ16DSnuQ)
+
 ## Struktur Repositori
 
 ```text
